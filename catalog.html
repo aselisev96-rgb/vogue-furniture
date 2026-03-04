@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>КАТАЛОГ | УЮТ ВАШЕГО ДОМА</title>
+    <style>
+        :root { --gold: #b8924a; --bg: #050505; --gray: #a0a0a0; }
+        body { margin: 0; background: var(--bg); color: #fff; font-family: 'Georgia', serif; }
+        
+        header { 
+            padding: 30px 6%; border-bottom: 1px solid rgba(184, 146, 74, 0.3); 
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; background: var(--bg); z-index: 1000;
+        }
+        
+        .back-btn { color: var(--gold); text-decoration: none; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* СЕТКА КАТАЛОГА */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            padding: 60px 6%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* РАМКИ ТОВАРОВ */
+        .product-card {
+            border: 1px solid rgba(184, 146, 74, 0.4);
+            background: #0a0a0a;
+            padding: 20px;
+            text-align: center;
+            transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 40px rgba(184, 146, 74, 0.15);
+        }
+
+        /* Заглушка для фото (будущее место для картинки) */
+        .product-img-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(45deg, #111, #1a1a1a);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(184, 146, 74, 0.1);
+        }
+
+        .product-img-placeholder::after {
+            content: "ФОТО РАБОТЫ";
+            color: #222;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+        }
+
+        .product-title {
+            color: var(--gold);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .product-desc {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* Эффект свечения для рамок */
+        .product-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(184, 146, 74, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .product-card:hover::before {
+            left: 100%;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="back-btn">← Назад</a>
+        <div style="letter-spacing: 5px; color: var(--gold); font-weight: bold; text-transform: uppercase;">Наши Коллекции</div>
+        <div style="width: 80px;"></div>
+    </header>
+
+    <div class="catalog-grid">
+        
+        <!-- КАРТОЧКА 1 -->
+        <div class="product-card">
+            <div class="product-img-placeholder"></div>
+            <div class="product-title">Удобство</div>
+            <div class="product-desc">"Удобный для дома" — эргономика, продуманная до миллиметра для вашего ежедневного комфорта.</div>
+        </div>
+
+        <!-- КАРТОЧКА 2 -->
+        <div class="product-card">
+            <div class="product-img-placeholder"></div>
+            <div class="product-title">Атмосфера</div>
+            <div class="product-desc">"Мягко и уютно" — только натуральные ткани и материалы, создающие тепло в каждой детали.</div>
+        </div>
+
+        <!-- КАРТОЧКА 3 -->
+        <div class="product-card">
+            <div class="product-img-placeholder"></div>
+            <div class="product-title">Ценности</div>
+            <div class="product-desc">"Ценим ваш уют в вашем доме" — создаем мебель, которая становится душой вашего интерьера.</div>
+        </div>
+
+    </div>
+
+    <footer style="text-align: center; padding: 40px; color: #333; font-size: 0.8rem; letter-spacing: 2px;">
+        © 2026 УЮТ ВАШЕГО ДОМА | ВСЕ ПРАВА ЗАЩИЩЕНЫ
+    </footer>
+
+</body>
+</html>

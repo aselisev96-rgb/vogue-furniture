@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ТЕРМИНАЛ СВЯЗИ | Золотой Модуль</title>
+    <style>
+        /* Основной интерьер */
+        body { 
+            background-color: #0a0a0a; 
+            color: #e0e0e0; 
+            font-family: 'Segoe UI', sans-serif; 
+            margin: 0; 
+            text-align: center; 
+        }
+        
+        /* Единая золотая навигация */
+        nav { 
+            background: #111; 
+            padding: 20px; 
+            border-bottom: 2px solid #ffd700; 
+            margin-bottom: 60px;
+        }
+        nav a { 
+            color: #555; 
+            text-decoration: none; 
+            margin: 0 15px; 
+            font-weight: bold; 
+            font-size: 12px; 
+            letter-spacing: 2px; 
+            transition: 0.3s; 
+        }
+        nav a:hover { color: #ffd700; }
+        nav a.active { color: #fff; border-bottom: 1px solid #ffd700; padding-bottom: 5px; }
+
+        /* Золотой заголовок с градиентом */
+        .gold-title { 
+            font-size: 2.5rem; 
+            letter-spacing: 8px; 
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fcf6ba, #bf953f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .status { color: #555; font-size: 10px; letter-spacing: 4px; margin-bottom: 60px; }
+
+        /* Сетка карточек */
+        .terminal-grid { 
+            display: flex; 
+            justify-content: center; 
+            gap: 30px; 
+            padding: 0 20px; 
+        }
+        
+        .contact-box { 
+            background: #111; 
+            padding: 40px 20px; 
+            border: 1px solid #222; 
+            border-radius: 15px; 
+            transition: 0.4s all ease;
+            text-decoration: none;
+            width: 220px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Золотые иконки-индикаторы */
+        .icon-circle {
+            width: 60px; height: 60px; border-radius: 50%;
+            margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;
+            border: 2px solid #ffd700; color: #ffd700; font-weight: bold;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+            transition: 0.4s;
+        }
+
+        .contact-box h3 { font-size: 14px; color: #888; letter-spacing: 2px; margin-bottom: 10px; transition: 0.3s; }
+        .contact-val { color: #fff; font-size: 13px; opacity: 0.6; letter-spacing: 1px; }
+
+        /* Эффекты активации (Наведение) */
+        .contact-box:hover { 
+            border-color: #ffd700; 
+            background: #161616; 
+            transform: translateY(-10px); 
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.1);
+        }
+        .contact-box:hover .icon-circle { 
+            background: #ffd700; 
+            color: #000; 
+            box-shadow: 0 0 30px #ffd700; 
+        }
+        .contact-box:hover h3 { color: #ffd700; }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <nav>
+        <a href="index.html">ГЛАВНАЯ</a>
+        <a href="about.html">ИСТОРИЯ</a>
+        <a href="works.html">РАБОТЫ</a>
+        <a href="catalog.html">АРХИВ</a>
+        <a href="contacts.html" class="active">КОНТАКТЫ</a>
+    </nav>
+
+    <div class="container">
+        <h1 class="gold-title">СВЯЗЬ С ЦЕНТРОМ</h1>
+        <div class="status">ОЖИДАНИЕ ВХОДЯЩЕГО СИГНАЛА...</div>
+
+        <div class="terminal-grid">
+            
+            <!-- Telegram -->
+            <a href="https://t.me" class="contact-box">
+                <div class="icon-circle">TG</div>
+                <h3>TELEGRAM</h3>
+                <div class="contact-val">OPEN_CHANNEL</div>
+            </a>
+
+            <!-- E-mail -->
+            <a href="mailto:admin@site.com" class="contact-box">
+                <div class="icon-circle">@</div>
+                <h3>E-MAIL</h3>
+                <div class="contact-val">SEND_PACKAGE</div>
+            </a>
+
+            <!-- Phone -->
+            <a href="tel:+70000000000" class="contact-box">
+                <div class="icon-circle">PH</div>
+                <h3>PHONE</h3>
+                <div class="contact-val">DIRECT_LINE</div>
+            </a>
+
+        </div>
+    </div>
+
+</body>
+</html>
+Используйте код с осторожностью.
+

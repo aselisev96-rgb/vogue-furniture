@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МАСТЕРСКАЯ | УЮТ ВАШЕГО ДОМА</title>
+    <style>
+        :root { --bg: #050505; --gold: #b8924a; --l-gold: #f7e0a1; }
+        body { margin: 0; font-family: 'Georgia', serif; background: var(--bg); color: #fff; overflow-x: hidden; }
+
+        /* Золотой перелив заголовка */
+        .gold-glow {
+            background: linear-gradient(90deg, var(--gold), var(--l-gold), var(--gold));
+            background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        /* ЭКСТРЕМАЛЬНО ГУСТАЯ ДЫМКА (2 СЛОЯ) */
+        .fog-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; pointer-events: none;
+        }
+        .fog-layer {
+            position: absolute; top: 0; left: 0; width: 200%; height: 100%;
+            background-image: url('https://www.transparenttextures.com');
+            filter: blur(15px) brightness(1.8);
+            opacity: 0.75;
+            animation: smokeMove 20s linear infinite;
+        }
+        .fog-layer-2 {
+            animation: smokeMove 35s linear reverse infinite;
+            opacity: 0.5; filter: blur(25px);
+        }
+        @keyframes smokeMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+        header { padding: 40px 6%; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 100; }
+        .back-btn { color: var(--gold); text-decoration: none; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; }
+        .back-btn:active { transform: scale(0.9); }
+
+        /* СЕТКА ИЗ 6 ИКОНОК */
+        .workshop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 40px 8%;
+            position: relative; z-index: 10;
+            max-width: 1400px; margin: 0 auto;
+            animation: slideUp 1.5s ease-out; /* Плавное появление */
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-card {
+            border: 1px solid rgba(184, 146, 74, 0.4);
+            background: rgba(15, 15, 15, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            cursor: pointer;
+        }
+
+        /* Эффект просветления дымки за карточкой при наведении */
+        .step-card:hover {
+            background: rgba(184, 146, 74, 0.08);
+            border-color: var(--gold);
+            box-shadow: 0 0 60px rgba(184, 146, 74, 0.25);
+            backdrop-filter: blur(2px); /* Дымка за картой становится четче */
+            transform: translateY(-15px);
+        }
+
+        /* Ртутный перелив при нажатии */
+        .step-card::after {
+            content: "";
+            position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 60%);
+            transform: scale(0); opacity: 0; transition: 0.6s;
+        }
+        .step-card:active::after { transform: scale(1); opacity: 1; transition: 0s; }
+        .step-card:active { transform: scale(0.85) translateY(5px); }
+
+        .step-num { color: var(--gold); font-size: 0.8rem; letter-spacing: 5px; display: block; margin-bottom: 25px; opacity: 0.5; }
+        .step-title { color: var(--gold); letter-spacing: 4px; text-transform: uppercase; font-size: 1.3rem; font-weight: bold; }
+        .line { width: 50px; height: 1px; background: var(--gold); margin: 30px auto 0; opacity: 0.5; }
+
+    </style>
+</head>
+<body>
+
+    <!-- СЛОИ ГУСТОЙ ДЫМКИ -->
+    <div class="fog-container">
+        <div class="fog-layer"></div>
+        <div class="fog-layer fog-layer-2"></div>
+    </div>
+
+    <header>
+        <a href="index.html" class="back-btn">← Назад</a>
+        <div class="gold-glow" style="letter-spacing: 7px; font-weight: bold; text-transform: uppercase; font-size: 1.5rem;">Мастерская</div>
+        <div style="width: 80px;"></div>
+    </header>
+
+    <div class="workshop-grid">
+        <!-- 01 -->
+        <div class="step-card">
+            <span class="step-num">01</span>
+            <div class="step-title">ЭСКИЗ</div>
+            <div class="line"></div>
+        </div>
+        <!-- 02 -->
+        <div class="step-card">
+            <span class="step-num">02</span>
+            <div class="step-title">МЕТАЛЛ</div>
+            <div class="line"></div>
+        </div>
+        <!-- 03 -->
+        <div class="step-card">
+            <span class="step-num">03</span>
+            <div class="step-title">ДЕРЕВО</div>
+            <div class="line"></div>
+        </div>
+        <!-- 04 -->
+        <div class="step-card">
+            <span class="step-num">04</span>
+            <div class="step-title">СБОРКА</div>
+            <div class="line"></div>
+        </div>
+        <!-- 05 -->
+        <div class="step-card">
+            <span class="step-num">05</span>
+            <div class="step-title">ФИНИШ</div>
+            <div class="line"></div>
+        </div>
+        <!-- 06 -->
+        <div class="step-card">
+            <span class="step-num">06</span>
+            <div class="step-title">ДУША</div>
+            <div class="line"></div>
+        </div>
+    </div>
+
+</body>
+</html>

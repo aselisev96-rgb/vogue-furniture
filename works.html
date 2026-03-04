@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>РАБОТЫ | УЮТ ВАШЕГО ДОМА</title>
+    <style>
+        :root { --bg: #050505; --gold: #b8924a; --l-gold: #f7e0a1; }
+        body { margin: 0; font-family: 'Georgia', serif; background: var(--bg); color: #fff; overflow: hidden; }
+
+        /* ГУСТАЯ ДЫМКА */
+        .fog-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+        .fog-layer { 
+            position: absolute; top: 0; left: 0; width: 200%; height: 100%; 
+            background-image: url('https://www.transparenttextures.com'); 
+            filter: blur(15px) brightness(1.5); opacity: 0.6; animation: smokeMove 25s linear infinite; 
+        }
+        @keyframes smokeMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+        header { padding: 35px 5%; display: flex; justify-content: space-between; position: absolute; width: 90%; z-index: 100; }
+        .back-btn { color: var(--gold); text-decoration: none; text-transform: uppercase; letter-spacing: 2px; font-weight: bold; transition: 0.3s; }
+        .back-btn:active { transform: scale(0.9); }
+
+        /* ТРИ ПАНЕЛИ ФОТО */
+        .works-container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .work-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-right: 1px solid rgba(184, 146, 74, 0.15);
+            transition: 0.7s cubic-bezier(0.165, 0.84, 0.44, 1);
+            cursor: pointer;
+            text-decoration: none;
+            background: rgba(10, 10, 10, 0.3);
+            backdrop-filter: blur(8px);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .work-panel:last-child { border-right: none; }
+
+        /* Эффект расширения и свечения при наведении */
+        .work-panel:hover {
+            flex: 1.8;
+            background: rgba(184, 146, 74, 0.04);
+            box-shadow: inset 0 0 120px rgba(184, 146, 74, 0.12);
+        }
+
+        .work-panel:active {
+            transform: scale(0.95);
+            filter: brightness(1.6);
+        }
+
+        .work-title {
+            color: var(--gold);
+            font-size: 2.2rem;
+            letter-spacing: 15px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            transition: 0.5s;
+            font-weight: bold;
+        }
+
+        .work-desc {
+            color: #888;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            opacity: 0.6;
+            transition: 0.4s;
+        }
+
+        .gold-line { width: 40px; height: 1px; background: var(--gold); margin-top: 35px; transition: 0.5s; opacity: 0.5; }
+        
+        /* Анимация при наведении на конкретную панель */
+        .work-panel:hover .gold-line { width: 120px; opacity: 1; }
+        .work-panel:hover .work-title { transform: scale(1.1); letter-spacing: 20px; text-shadow: 0 0 20px rgba(184, 146, 74, 0.4); }
+        .work-panel:hover .work-desc { opacity: 1; color: #fff; }
+
+    </style>
+</head>
+<body>
+
+    <div class="fog-container"><div class="fog-layer"></div></div>
+
+    <header>
+        <a href="index.html" class="back-btn">← Назад</a>
+    </header>
+
+    <div class="works-container">
+        <!-- БЛОК 1 -->
+        <a href="catalog.html" class="work-panel">
+            <div class="work-desc">Направление 01</div>
+            <div class="work-title">ФОТО</div>
+            <div class="gold-line"></div>
+        </a>
+
+        <!-- БЛОК 2 -->
+        <a href="catalog.html" class="work-panel">
+            <div class="work-desc">Направление 02</div>
+            <div class="work-title">ФОТО</div>
+            <div class="gold-line"></div>
+        </a>
+
+        <!-- БЛОК 3 -->
+        <a href="catalog.html" class="work-panel">
+            <div class="work-desc">Направление 03</div>
+            <div class="work-title">ФОТО</div>
+            <div class="gold-line"></div>
+        </a>
+    </div>
+
+</body>
+</html>
